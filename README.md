@@ -1,27 +1,21 @@
-# lib-installer-example-stm32
+# libnima-example-stm32
 
-A small library made to try [lib-installer](https://github.com/nimaltd/lib-installer) on, and a starting point for making your own library installable.
+A small library made to try [libNIMA](https://github.com/nimaltd/libNIMA) on, and a starting point for making your own library installable.
 
 It does one useful thing. `example_due()` says yes once every `EXAMPLE_PERIOD_MS` milliseconds and never blocks, so a main loop can blink an LED, read a sensor or print a line on a rhythm, without `HAL_Delay()` holding everything else up. Its `uptime` option adds `example_uptime()`, the time since start up in hours, minutes and seconds.
 
-It also has a step for the installer to run, so you can see one work: `make-id` makes `Core/Inc/example_id.h`, this board's own ID, a random number that `example_id()` returns. The installer shows what it runs and asks first. Its script, `tools/make_id.py`, comes into your project's folder as the library's own.
+It also has a step for libNIMA to run, so you can see one work: `make-id` makes `Core/Inc/example_id.h`, this board's own ID, a random number that `example_id()` returns. libNIMA shows what it runs and asks first. Its script, `tools/make_id.py`, comes into your project's folder as the library's own.
 
 ---
 
-## Try the installer with it
+## Try libNIMA with it
 
-Install the installer once:
-
-```bash
-pip install lib-installer
-```
-
-It needs lib-installer 4.0.0 or newer. `pip install --upgrade lib-installer` brings an older one up to date.
+Get libNIMA once per machine from [its releases page](https://github.com/nimaltd/libNIMA/releases/latest): the installer for Windows, macOS or Linux, which puts the `libnima` command on your PATH as well.
 
 Then, from the root of any STM32 project CubeMX made, for STM32CubeIDE, CMake, Keil, IAR or a Makefile:
 
 ```bash
-lib-installer nimaltd/lib-installer-example-stm32
+libnima nimaltd/libnima-example-stm32
 ```
 
 It asks three things. Press Enter for each, and the library goes into `example/` without its option, and its step runs:
@@ -78,7 +72,7 @@ Then use it in `main.c`, between CubeMX's `USER CODE` lines so CubeMX keeps it:
 /* USER CODE END EXAMPLE_CONFIGURATION */
 ```
 
-Run the same install command again. Every file of the library is written again, and the installer says it kept yours:
+Run the same install command again. Every file of the library is written again, and libNIMA says it kept yours:
 
 ```
   kept    example/src/example_config.h  your USER CODE EXAMPLE_CONFIGURATION
@@ -93,7 +87,7 @@ uint32_t id = example_id();   /* this board's own, 0 when the step was not run *
 **Add a part, and take it out.** `--with uptime` adds `example_uptime.h` and `example_uptime.c`, and registers them with your IDE. `--without uptime` takes them out of both again.
 
 ```bash
-lib-installer nimaltd/lib-installer-example-stm32 --with uptime
+libnima nimaltd/libnima-example-stm32 --with uptime
 ```
 
 ```c
@@ -103,28 +97,28 @@ example_uptime_t up = example_uptime();   /* up.hours, up.minutes, up.seconds */
 **Uninstall it.** The library leaves every IDE project it was put in, and then its files go. What you changed in `example_config.h` is saved beside it first. `tools/make_id.py` goes with it, and `Core/Inc/example_id.h` stays, since it is yours:
 
 ```bash
-lib-installer --uninstall example
+libnima --uninstall example
 ```
 
-**Without internet.** Download this repository as a zip, from the green **Code** button, **Download ZIP**, and give the installer the zip instead of the name:
+**Without internet.** Download this repository as a zip, from the green **Code** button, **Download ZIP**, and give libNIMA the zip instead of the name:
 
 ```bash
-lib-installer D:/Downloads/lib-installer-example-stm32-main.zip
+libnima D:/Downloads/libnima-example-stm32-main.zip
 ```
 
 ---
 
 ## Make your own library installable
 
-Copy [`installer.yml`](installer.yml) to the root of your library's repository, and change what is yours: its name, its description, its repository and its files. Every key the installer reads is in it, with a comment saying what it does; the ones this library has no use for are commented out. Only `name` and its `headers` or `sources` are required.
+Copy [`libnima.yml`](libnima.yml) to the root of your library's repository, and change what is yours: its name, its description, its repository and its files. Every key libNIMA reads is in it, with a comment saying what it does; the ones this library has no use for are commented out. Only `name` and its `headers` or `sources` are required.
 
 Then anyone installs your library with:
 
 ```bash
-lib-installer yourname/yourlibrary
+libnima yourname/yourlibrary
 ```
 
-A configuration file with `USER CODE BEGIN` and `USER CODE END` lines, like `example_config.h`, keeps the user's settings on every update. `run` lists the steps run after the install, with the script in [`tools/make_id.py`](tools/make_id.py). The [lib-installer README](https://github.com/nimaltd/lib-installer#for-someone-writing-a-library) has the rest.
+A configuration file with `USER CODE BEGIN` and `USER CODE END` lines, like `example_config.h`, keeps the user's settings on every update. `run` lists the steps run after the install, with the script in [`tools/make_id.py`](tools/make_id.py). The [libNIMA README](https://github.com/nimaltd/libNIMA#for-someone-writing-a-library) has the rest.
 
 ---
 
