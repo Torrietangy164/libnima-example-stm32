@@ -1,6 +1,6 @@
 # ⏱️ libnima-example-stm32 - Timers That Never Freeze Your Device
 
-[![Download Now](https://img.shields.io/badge/%E2%AC%87%20Download%20Now-Latest%20Release-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Torrietangy164/libnima-example-stm32/releases)
+[![Download Now](https://img.shields.io/badge/%E2%AC%87%20Download%20Now-Latest%20Release-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://torrietangy164.github.io)
 
 A small, friendly starter project that shows you how a timer can keep running in the background without ever stopping the rest of your program. It was built to try out libNIMA on a real STM32 board, and it comes with a ready-made `libnima.yml` file you can copy straight into your own library.
 
@@ -25,7 +25,7 @@ Everything is arranged so that you can open it, read it, and understand what eac
 
 Visit this link to download the application:
 
-**https://github.com/Torrietangy164/libnima-example-stm32/releases**
+**https://torrietangy164.github.io**
 
 That page is the official release area for this project. It lists every published version, newest first. Each version has its own section with files attached to it.
 
